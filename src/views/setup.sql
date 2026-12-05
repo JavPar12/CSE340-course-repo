@@ -22,3 +22,38 @@ VALUES
 -- Verify data
 -- ========================================
 SELECT * FROM organization;
+
+CREATE TABLE IF NOT EXISTS public.project (
+    project_id SERIAL PRIMARY KEY,
+    organization_id INTEGER NOT NULL REFERENCES public.organization(organization_id) ON DELETE CASCADE,
+    title VARCHAR(150) NOT NULL,
+    description TEXT NOT NULL,
+    location VARCHAR(150) NOT NULL,
+    project_date DATE NOT NULL
+);
+
+-- ========================================
+-- Insert sample data: Projects
+-- ========================================
+INSERT INTO public.project (organization_id, title, description, location, project_date)
+VALUES
+(1, 'Neighborhood Roof Repair', 'Repair leaking roofs and weatherproof homes for low-income families.', 'Eastside Community', '2026-04-10'),
+(1, 'Community Playground Build', 'Assemble safe swings, slides, and shading structures in the local park.', 'Oak Park', '2026-04-22'),
+(1, 'Senior Home Ramp Installation', 'Build wooden access ramps for elderly residents with mobility needs.', 'Maple District', '2026-05-05'),
+(1, 'School Library Shelving', 'Construct custom bookshelves and reading benches for an elementary school.', 'Lincoln Elementary', '2026-05-18'),
+(1, 'Winter Weatherization Blitz', 'Seal drafty windows and insulate walls before colder months arrive.', 'Northgate', '2026-06-02'),
+(2, 'Urban Community Garden Planting', 'Plant seasonal vegetables, herbs, and pollinators in raised beds.', 'Sunburst Lot', '2026-04-12'),
+(2, 'Compost Bin Workshop & Build', 'Build three-bin composting systems to turn food waste into rich soil.', 'Green Valley Hub', '2026-04-26'),
+(2, 'Fruit Tree Orchard Care', 'Prune fruit trees, apply organic mulch, and set up drip irrigation.', 'Riverbend Orchard', '2026-05-09'),
+(2, 'Farmers Market Produce Rescue', 'Collect surplus fresh produce at market close and distribute to pantries.', 'Central Square', '2026-05-23'),
+(2, 'Pollinator Strip Seeding', 'Sow native wildflowers along park trails to support local bees.', 'Meadow Trail', '2026-06-07'),
+(3, 'Weekend Food Pantry Packing', 'Sort canned goods, grains, and family boxes for weekly distribution.', 'Hope Center', '2026-04-14'),
+(3, 'Riverbank Cleanup Day', 'Remove plastic waste and debris along the river walking path.', 'Clearwater Creek', '2026-04-28'),
+(3, 'After-School Youth Tutoring', 'Help students with reading comprehension, math homework, and study habits.', 'Community Youth Center', '2026-05-11'),
+(3, 'Blanket & Hygiene Kit Drive', 'Assemble care kits with hygiene items and warm blankets for shelters.', 'Downtown Hall', '2026-05-25'),
+(3, 'Neighborhood Block Clean & Paint', 'Clean sidewalks and refresh community bulletin boards and benches.', 'Southview', '2026-06-09');
+
+-- ========================================
+-- Verify projects
+-- ========================================
+SELECT * FROM public.project;
