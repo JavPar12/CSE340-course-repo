@@ -4,10 +4,9 @@
     <h2>Explore Our Service Categories</h2>
     <p>Discover volunteer opportunities tailored to your passions and skills across our core areas of impact:</p>
     <ul class="categories-list">
-        <li><strong>Environmental</strong>: Conservation, park cleanups, and sustainability initiatives.</li>
-        <li><strong>Educational</strong>: Tutoring, literacy programs, and skill-building workshops.</li>
-        <li><strong>Community Service</strong>: Food drives, shelter support, and local outreach.</li>
-        <li><strong>Health and Wellness</strong>: Fitness clinics, mental health awareness, and community care.</li>
+        <% categories.forEach(category => { %>
+            <li><strong><%= category.name %></strong></li>
+        <% }); %>
     </ul>
 </main>
 <%- include('./partials/footer.ejs') %>

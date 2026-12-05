@@ -57,3 +57,64 @@ VALUES
 -- Verify projects
 -- ========================================
 SELECT * FROM public.project;
+
+CREATE TABLE IF NOT EXISTS public.category (
+    category_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS public.project_category (
+    project_id INTEGER NOT NULL REFERENCES public.project(project_id) ON DELETE CASCADE,
+    category_id INTEGER NOT NULL REFERENCES public.category(category_id) ON DELETE CASCADE,
+    PRIMARY KEY (project_id, category_id)
+);
+
+-- ========================================
+-- Insert sample data: Categories
+-- ========================================
+INSERT INTO public.category (name)
+VALUES
+    ('Infrastructure & Housing'),
+    ('Environment & Sustainability'),
+    ('Food & Basic Needs'),
+    ('Education & Youth')
+ON CONFLICT (name) DO NOTHING;
+
+-- ========================================
+-- Insert sample data: Project Categories
+-- ========================================
+INSERT INTO public.project_category (project_id, category_id)
+SELECT rel.project_id, c.category_id
+FROM (
+    VALUES
+        (1, 'Infrastructure & Housing'),
+        (2, 'Infrastructure & Housing'),
+        (2, 'Education & Youth'),
+        (3, 'Infrastructure & Housing'),
+        (4, 'Education & Youth'),
+        (4, 'Infrastructure & Housing'),
+        (5, 'Infrastructure & Housing'),
+        (5, 'Environment & Sustainability'),
+        (6, 'Environment & Sustainability'),
+        (6, 'Food & Basic Needs'),
+        (7, 'Environment & Sustainability'),
+        (8, 'Environment & Sustainability'),
+        (8, 'Food & Basic Needs'),
+        (9, 'Food & Basic Needs'),
+        (9, 'Environment & Sustainability'),
+        (10, 'Environment & Sustainability'),
+        (11, 'Food & Basic Needs'),
+        (12, 'Environment & Sustainability'),
+        (13, 'Education & Youth'),
+        (14, 'Food & Basic Needs'),
+        (15, 'Infrastructure & Housing'),
+        (15, 'Environment & Sustainability')
+) AS rel(project_id, category_name)
+JOIN public.category c ON c.name = rel.category_name
+ON CONFLICT (project_id, category_id) DO NOTHING;
+
+-- ========================================
+-- Verify categories and associations
+-- ========================================
+SELECT * FROM public.category ORDER BY category_id;
+SELECT * FROM public.project_category ORDER BY project_id, category_id;
