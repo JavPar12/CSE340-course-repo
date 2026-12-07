@@ -4,6 +4,7 @@
 
     <% if (category) { %>
         <h2><%= category.name %></h2>
+        <p><a href="/edit-category/<%= category.category_id %>">Edit Category</a></p>
         <% if (projects && projects.length > 0) { %>
             <ul>
                 <% projects.forEach(project => { %>

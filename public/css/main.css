@@ -55,6 +55,52 @@ nav ul li a:hover {
 }
 
 /* ==========================================
+   Flash Messages
+   ========================================== */
+.alert {
+    max-width: 900px;
+    width: 90%;
+    margin: 1.5rem auto 0;
+    padding: 1rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+}
+
+.alert p {
+    margin-bottom: 0;
+    color: inherit;
+    font-size: 0.98rem;
+}
+
+.alert p + p {
+    margin-top: 0.4rem;
+}
+
+.alert.success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.alert.error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.alert.warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+}
+
+.alert.info {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+}
+
+/* ==========================================
    Main Content Container (Card Layout)
    ========================================== */
 main {
@@ -168,6 +214,10 @@ footer {
         gap: 1.5rem;
         padding: 1.2rem;
         flex-wrap: wrap;
+    }
+
+    .alert {
+        width: 94%;
     }
 
     main {
