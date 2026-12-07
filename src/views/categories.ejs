@@ -1,12 +1,14 @@
-<%- include('./partials/header.ejs') %>
+<%- include('partials/header') %>
 <main>
     <h1><%= title %></h1>
-    <h2>Explore Our Service Categories</h2>
+    <p>Explore Our Service Categories</p>
     <p>Discover volunteer opportunities tailored to your passions and skills across our core areas of impact:</p>
-    <ul class="categories-list">
+    <ul>
         <% categories.forEach(category => { %>
-            <li><strong><%= category.name %></strong></li>
+            <li>
+                <a href="/category/<%= category.category_id %>"><%= category.name %></a>
+            </li>
         <% }); %>
     </ul>
 </main>
-<%- include('./partials/footer.ejs') %>
+<%- include('partials/footer') %>
