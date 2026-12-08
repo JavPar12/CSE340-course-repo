@@ -3,13 +3,18 @@
 <main>
     <h1><%= title %></h1>
 
-    <h2>Dashboard</h2>
-    <p>Name: <%= name %></p>
-    <p>Username: <%= email %></p>
+    <section class="dashboard-profile">
+        <h2>Account Information</h2>
+        <p><strong>Name:</strong> <%= name %></p>
+        <p><strong>Username:</strong> <%= email %></p>
 
-    <% if (user && user.role_name === 'admin') { %>
-        <p><a href="/users">View Registered Users</a></p>
-    <% } %>
+        <div class="dashboard-actions">
+            <a href="/projects" class="btn">Browse Projects</a>
+            <% if (user && user.role_name === 'admin') { %>
+                <a href="/users" class="btn btn-secondary">View Registered Users</a>
+            <% } %>
+        </div>
+    </section>
 
     <section class="volunteer-projects">
         <h3>Volunteer Projects</h3>
@@ -18,12 +23,13 @@
             <ul>
                 <% volunteerProjects.forEach(proj => { %>
                     <li>
-                        <a href="/project/<%= proj.project_id %>"><strong><%= proj.title %></strong></a>
-                        - <%= proj.organization_name %>
-                        (<%= proj.location %>)
-                        <form action="/projects/<%= proj.project_id %>/unvolunteer" method="POST" style="display:inline;">
+                        <div class="volunteer-project-info">
+                            <a href="/project/<%= proj.project_id %>"><strong><%= proj.title %></strong></a>
+                            <span>— <%= proj.organization_name %> (<%= proj.location %>)</span>
+                        </div>
+                        <form action="/projects/<%= proj.project_id %>/unvolunteer" method="POST">
                             <input type="hidden" name="redirectTo" value="/dashboard">
-                            <button type="submit">Remove Volunteer</button>
+                            <button type="submit" class="btn btn-danger">Remove Volunteer</button>
                         </form>
                     </li>
                 <% }); %>

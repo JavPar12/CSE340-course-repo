@@ -18,6 +18,74 @@ body {
 }
 
 /* ==========================================
+   Links & Buttons
+   ========================================== */
+main a {
+    color: #38bdf8;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+main a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+}
+
+.btn,
+button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.14);
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:hover,
+button[type="submit"]:hover {
+    background: #38bdf8;
+    border-color: #38bdf8;
+    color: #070b14;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: rgba(30, 41, 59, 0.75);
+    border-color: rgba(148, 163, 184, 0.25);
+    color: #e2e8f0;
+}
+
+.btn-secondary:hover {
+    background: rgba(51, 65, 85, 0.95);
+    border-color: rgba(148, 163, 184, 0.45);
+    color: #ffffff;
+}
+
+.btn-danger,
+form[action*="/unvolunteer"] button[type="submit"] {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(248, 113, 113, 0.4);
+    color: #fca5a5;
+}
+
+.btn-danger:hover,
+form[action*="/unvolunteer"] button[type="submit"]:hover {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+}
+
+/* ==========================================
    Navigation Bar Styles
    ========================================== */
 header {
@@ -141,6 +209,14 @@ h2 {
     font-weight: 500;
 }
 
+h3 {
+    color: #f1f5f9;
+    margin-top: 1.8rem;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
 p {
     color: #94a3b8;
     margin-bottom: 1.2rem;
@@ -149,7 +225,48 @@ p {
 }
 
 /* ==========================================
-   List & Item Styling
+   Forms & Inputs
+   ========================================== */
+form div {
+    margin-bottom: 1.2rem;
+}
+
+label {
+    display: block;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.45rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    background-color: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.98rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+/* ==========================================
+   List, Dashboard & Volunteer Sections
    ========================================== */
 ul {
     list-style-type: none;
@@ -169,6 +286,26 @@ li:hover {
     background: rgba(30, 41, 59, 0.7);
     border-color: rgba(56, 189, 248, 0.3);
     transform: translateY(-2px);
+}
+
+.volunteer-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: rgba(30, 41, 59, 0.35);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+.volunteer-section h3 {
+    margin-top: 0;
+}
+
+.volunteer-projects li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
 .org-list li {
@@ -226,8 +363,43 @@ footer {
         width: 94%;
     }
 
-    .org-list li {
+    .org-list li,
+    .volunteer-projects li {
         flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .org-list li {
+        align-items: center;
         text-align: center;
     }
+}
+
+/* ==========================================
+   Home Hero Logo & Actions
+   ========================================== */
+.home-logo-box {
+    display: inline-block;
+    background: rgba(248, 250, 252, 0.92);
+    padding: 0.9rem 1.25rem;
+    border-radius: 16px;
+    margin-top: 1rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.home-logo-box .main-logo {
+    display: block;
+    margin-top: 0;
+    border: none;
+    max-width: 210px;
+}
+
+.home-actions,
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.25rem;
 }
