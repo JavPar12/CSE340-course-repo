@@ -29,6 +29,10 @@ import {
     processAssignCategoriesForm,
     categoryValidation
 } from './controllers/categories.js';
+import {
+    processVolunteerSignup,
+    processVolunteerRemove
+} from './controllers/volunteers.js';
 import { testErrorPage } from './controllers/errors.js';
 import {
     showUserRegistrationForm,
@@ -62,6 +66,10 @@ router.post('/edit-organization/:id', requireRole('admin'), organizationValidati
 
 // Route for project details page
 router.get('/project/:id', showProjectDetailsPage);
+
+// Routes for volunteer signup and removal
+router.post('/projects/:projectId/volunteer', requireLogin, processVolunteerSignup);
+router.post('/projects/:projectId/unvolunteer', requireLogin, processVolunteerRemove);
 
 // Routes for creating a new service project
 router.get('/new-project', requireRole('admin'), showNewProjectForm);

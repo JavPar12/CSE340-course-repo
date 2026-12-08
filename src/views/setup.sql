@@ -154,3 +154,18 @@ CREATE TABLE IF NOT EXISTS public.users (
 -- ========================================
 SELECT * FROM public.roles ORDER BY role_id;
 SELECT * FROM public.users ORDER BY user_id;
+
+-- ========================================
+-- Project Volunteers Table (Many-to-Many)
+-- ========================================
+CREATE TABLE IF NOT EXISTS public.project_volunteer (
+    user_id INTEGER NOT NULL REFERENCES public.users(user_id) ON DELETE CASCADE,
+    project_id INTEGER NOT NULL REFERENCES public.project(project_id) ON DELETE CASCADE,
+    volunteered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, project_id)
+);
+
+-- ========================================
+-- Verify project volunteers table
+-- ========================================
+SELECT * FROM public.project_volunteer ORDER BY user_id, project_id;

@@ -7,6 +7,7 @@ import {
 } from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
+import { isUserVolunteering } from '../models/volunteers.js';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 
@@ -57,7 +58,12 @@ const showProjectDetailsPage = async (req, res) => {
     const categories = await getCategoriesByProjectId(projectId);
     const title = project ? project.title : 'Project Details';
 
-    res.render('project', { title, project, categories });
+    const currentUser = req.session?.user || res.locals?.user || null;
+    const isVolunteering = currentUser
+        ? await isUserVolunteering(currentUser.user_id, projectId)
+        : false;
+
+    res.render('project', { title, project, categories, isVolunteering });
 };
 
 const showNewProjectForm = async (req, res) => {
